@@ -1,0 +1,83 @@
+server:
+  port: 8080
+  # 对外访问的根地址，用于拼接文件完整 URL
+  base-url: http://localhost:8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/personal_payment?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+
+  mail:
+    host: smtp.example.com
+    port: 465
+    username: noreply@example.com
+    password: your_mail_password
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# JWT 配置
+jwt:
+  secret: your-256-bit-secret-key-replace-in-production
+  expiration: 2592000  # 30天，单位秒
+
+# 订单配置
+order:
+  expire-minutes: 15         # 买家付款超时时间（分钟）
+  remind-minutes: 10         # 商家未确认再次提醒时间（分钟）
+  timeout-minutes: 30        # 商家超时未确认时间（分钟）
+
+# 通知渠道配置
+notify:
+  feishu:
+    enabled: false
+    app-id: your_feishu_app_id
+    app-secret: your_feishu_app_secret
+    receive-id: your_feishu_user_id  # 商家飞书 open_id
+  telegram:
+    enabled: false
+    bot-token: your_telegram_bot_token
+    chat-id: your_telegram_chat_id
+
+# 文件上传（收款码图片）
+upload:
+  # 本地存储目录（相对于工作目录，启动时自动创建）
+  path: ./uploads/payment-codes/
+  # 对外访问的 URL 前缀（需与 WebMvcConfig 资源映射保持一致）
+  url-prefix: /uploads/payment-codes/
+
+# 开放 API 配置
+open-api:
+  # 买家支付页面基础地址，用于在创建订单响应中返回 payUrl
+  buyer-base-url: http://localhost:3000
+
+# 管理员账号（系统级，不存在于 merchants 表）
+# 密码明文：admin123，下方为 BCrypt 加密值
+admin:
+  username: admin
+  # BCrypt hash of "admin123" — 生产环境务必修改
+  password: '$2b$10$xB3daOmuAtdt9iIpkHyYK.pUfvKE4n4h4ZTARQLEouQxQDZqLuL0e'
