@@ -1,0 +1,84 @@
+# ============================
+# Java / Maven
+# ============================
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# ============================
+# 上传文件（运行时生成，不入库）
+# ============================
+backend/uploads/
+
+# ============================
+# Redis 持久化文件
+# ============================
+dump.rdb
+*.rdb
+*.aof
+
+# ============================
+# 敏感配置（含密码/密钥，用 application-local.yml 覆盖）
+# ============================
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-prod.yml
+
+# ============================
+# Node.js / 前端依赖
+# ============================
+node_modules/
+admin-web/node_modules/
+buyer-frontend/node_modules/
+merchant-app/node_modules/
+
+# ============================
+# 前端构建产物
+# ============================
+dist/
+admin-web/dist/
+buyer-frontend/dist/
+merchant-app/dist/
+.vite/
+
+# ============================
+# 日志文件
+# ============================
+*.log
+logs/
+backend/logs/
+
+# ============================
+# IDE / 编辑器
+# ============================
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ============================
+# macOS
+# ============================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ============================
+# 临时 / 测试脚本
+# ============================
+test.py
+*.tmp
+*.bak
+
+# ============================
+# 收款码图片（敏感，含真实账号二维码）
+# ============================
+alipay.jpg
+wxpay.jpg
+*.qr.png
