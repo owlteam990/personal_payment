@@ -88,7 +88,7 @@ CREATE TABLE `notify_configs` (
 -- Records of notify_configs
 -- ----------------------------
 BEGIN;
-INSERT INTO `notify_configs` (`id`, `merchant_id`, `channel`, `enabled`, `config_json`, `created_at`, `updated_at`) VALUES (1, 3, 'feishu', 1, '{\"receiveId\":\"ou_d3eef886a3ae4242e909b12e77317573\",\"appSecret\":\"uTbaElgvX6X4V4DmxdK7CcCdSXMoRFIZ\",\"appId\":\"cli_a90634a49b785cda\"}', '2026-04-22 16:02:07', '2026-04-22 16:27:28');
+INSERT INTO `notify_configs` (`id`, `merchant_id`, `channel`, `enabled`, `config_json`, `created_at`, `updated_at`) VALUES (1, 3, 'feishu', 1, '{\"receiveId\":\"ou_d3eef88xxxxxxxxxxxxx\",\"appSecret\":\"xxxxx\",\"appId\":\"cli_xxxx\"}', '2026-04-22 16:02:07', '2026-04-22 16:27:28');
 COMMIT;
 
 -- ----------------------------
